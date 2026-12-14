@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A birthday surprise for Win Htoo Thaw — Happy 16th Birthday." />
+  <meta name="theme-color" content="#0a0f2c" />
+  <title>Happy 16th Birthday · Win Htoo Thaw</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0f2c'/%3E%3Ctext x='16' y='23' font-size='17' text-anchor='middle' fill='%23d4af37'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Premium typography (static stylesheet; graceful serif fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ============ 1. CINEMATIC OPENING ============ -->
+  <div id="intro" class="intro" aria-hidden="true">
+    <canvas id="intro-canvas" class="intro__canvas"></canvas>
+    <div class="intro__inner">
+      <p class="intro__eyebrow">A celebration begins</p>
+      <h1 class="intro__name">WIN HTOO THAW</h1>
+      <div class="intro__rule" aria-hidden="true"></div>
+    </div>
+    <div class="intro__vignette" aria-hidden="true"></div>
+  </div>
+
+  <!-- ============ FLOATING MUSIC CONTROL ============ -->
+  <button id="music-toggle" class="music-toggle" type="button" aria-pressed="false" aria-label="Turn music on" title="Music on/off">
+    <span class="music-toggle__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="18" cy="16" r="3" />
+      </svg>
+    </span>
+    <span class="music-toggle__label" aria-hidden="true">Music</span>
+    <span class="music-toggle__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+
+  <!-- ============ MAIN EXPERIENCE ============ -->
+  <main id="experience" class="experience" tabindex="-1">
+
+    <!-- ---- Birthday welcome ---- -->
+    <section class="hero" id="welcome">
+      <div class="hero__stars" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <p class="hero__eyebrow reveal" style="--d:.15s">✦ &nbsp;A very special day&nbsp; ✦</p>
+
+        <h2 class="hero__title reveal" style="--d:.35s">
+          <span class="hero__title-line">HAPPY</span>
+          <span class="hero__title-16">16<sup>TH</sup></span>
+          <span class="hero__title-line">BIRTHDAY!</span>
+        </h2>
+
+        <div class="hero__portrait reveal" style="--d:.55s">
+          <div class="hero__portrait-frame">
+            <img
+              src="assets/birthday.png"
+              alt="Birthday artwork for Win Htoo Thaw"
+              width="2752"
+              height="1536"
+              loading="eager"
+              decoding="async"
+              onerror="this.closest('.hero__portrait-frame').classList.add('is-missing'); this.remove();"
+            />
+            <div class="hero__portrait-shine" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <h3 class="hero__name reveal" style="--d:.75s">WIN HTOO THAW</h3>
+
+        <p class="hero__date reveal" style="--d:.95s">
+          <span class="hero__date-line" aria-hidden="true"></span>
+          <span class="hero__date-text">14 DECEMBER 2026</span>
+          <span class="hero__date-line" aria-hidden="true"></span>
+        </p>
+
+        <p class="hero__wish reveal" style="--d:1.15s">
+          Sixteen years of you — and the best is still to come. 🎂
+        </p>
+
+        <a href="#letter" class="hero__cta reveal" style="--d:1.35s">
+          <span>Scroll to your surprise</span>
+          <span class="hero__cta-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <div class="hero__gradient" aria-hidden="true"></div>
+    </section>
+
+    <!-- ---- Birthday letter ---- -->
+    <section class="letter-section" id="letter" aria-labelledby="letter-heading">
+      <div class="letter-section__head">
+        <p class="section-eyebrow reveal">Sealed with love</p>
+        <h2 class="section-title reveal" style="--d:.1s">A Letter For You</h2>
+        <div class="section-rule reveal" style="--d:.2s" aria-hidden="true"></div>
+      </div>
+
+      <!-- Envelope -->
+      <div class="envelope reveal" style="--d:.3s" id="envelope">
+        <div class="envelope__pocket" aria-hidden="true"></div>
+        <div class="envelope__letter envelope__letter--peek" aria-hidden="true">
+          <div class="envelope__letter-inner"></div>
+        </div>
+        <div class="envelope__flap" aria-hidden="true"></div>
+        <div class="envelope__seal" aria-hidden="true">
+          <span>♥</span>
+        </div>
+        <button class="envelope__btn" id="open-letter" type="button">
+          <span class="envelope__btn-text">Open Your Letter</span>
+          <span class="envelope__btn-shine" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <!-- Revealed letter -->
+      <article class="letter" id="letter-card" aria-hidden="true">
+        <div class="letter__paper">
+          <div class="letter__ornament letter__ornament--top" aria-hidden="true">✦ ❖ ✦</div>
+
+          <p class="letter__salutation">Hey Win Htoo Thaw! ❤️</p>
+
+          <p class="letter__headline">HAPPY 16TH BIRTHDAY, BROTHER! 🎂🎉</p>
+
+          <p>Today, December 14, 2026, is your special day. You're officially 16 today!</p>
+
+          <p>It's amazing how two people can meet through the internet and become so close. What started as an online friendship has turned into something much more special.</p>
+
+          <p>I want you to remember one thing: You're not just my friend, you're my brother! ❤️</p>
+
+          <p>Even though we are far away from each other, distance cannot change the bond we share.</p>
+
+          <p>I genuinely hope you have an amazing life ahead. Keep working hard, follow your dreams and become successful in everything you choose to do.</p>
+
+          <p>May your future be filled with happiness, success, exciting opportunities, unforgettable experiences and beautiful memories.</p>
+
+          <p>I believe in you, bro. Keep growing, keep improving and never stop chasing your dreams.</p>
+
+          <p>And one more thing: I am genuinely proud of you. I hope one day you achieve everything you've ever dreamed of and become someone you always wanted to be.</p>
+
+          <p>I may not be physically beside you to celebrate your birthday, but I created this little surprise especially for you. I hope it brings a big smile to your face.</p>
+
+          <p>Thank you for being more than a friend. Thank you for being my brother.</p>
+
+          <p class="letter__headline">HAPPY BIRTHDAY ONCE AGAIN, MY BROTHER! ❤️🎁</p>
+
+          <p class="letter__signoff">With love and respect,</p>
+          <p class="letter__signature">YOUR BROTHER.</p>
+
+          <div class="letter__ornament letter__ornament--bottom" aria-hidden="true">✦ ❖ ✦</div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <p>Made with ❤️ for <strong>Win Htoo Thaw</strong> · 14.12.2026</p>
+    </footer>
+  </main>
+
+  <!-- ============ AUDIO (existing local MP3) ============ -->
+  <audio
+    id="bg-music"
+    class="visually-hidden"
+    src="song.mp3"
+    loop
+    preload="auto"
+    aria-label="Birthday music"
+  ></audio>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
